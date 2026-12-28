@@ -15,6 +15,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
+        display: ['Bodoni Moda', 'Georgia', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",
