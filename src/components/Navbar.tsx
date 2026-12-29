@@ -3,9 +3,10 @@ import gsap from "gsap";
 import ReducedMotionToggle from "./ReducedMotionToggle";
 
 const navLinks = [
-  { label: "Home", href: "#hero" },
+  { label: "Work", href: "#projects" },
   { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
+  { label: "Journey", href: "#experience" },
+  { label: "GitHub", href: "#github" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -112,25 +113,23 @@ const Navbar = () => {
   return (
     <nav
       ref={navRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? "glass-strong" : "bg-transparent"
-      }`}
+      className="fixed top-3 left-0 right-0 z-50 px-3 sm:px-6"
       aria-label="Primary"
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className={`nav-shell max-w-6xl mx-auto px-4 sm:px-7 py-2.5 sm:py-3 flex items-center justify-between rounded-full transition-colors duration-300 ${scrolled ? "bg-background/95" : ""}`}>
         <a
           href="#hero"
-          className="text-xl font-semibold tracking-widest text-primary glow-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded"
+          className="font-display text-lg sm:text-xl tracking-tight text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick("#hero");
           }}
         >
-          R.
+          Rugved <span className="italic text-primary">Narkar</span>
         </a>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-5 lg:gap-7">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -139,7 +138,7 @@ const Navbar = () => {
                 e.preventDefault();
                 handleNavClick(link.href);
               }}
-              className="text-sm font-light text-muted-foreground hover:text-foreground transition-colors duration-300 tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded"
+              className="nav-link focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded px-1 py-2"
             >
               {link.label}
             </a>
@@ -151,9 +150,9 @@ const Navbar = () => {
               e.preventDefault();
               handleNavClick("#contact");
             }}
-            className="px-5 py-2 text-sm font-medium rounded-full border border-primary/40 text-primary hover:bg-primary/10 transition-all duration-300 glow-border gradient-border focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-full border border-foreground/20 text-foreground hover:border-primary/60 hover:text-primary transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            Hire Me
+            Hire Me <span aria-hidden="true">↗</span>
           </a>
         </div>
 
@@ -195,7 +194,7 @@ const Navbar = () => {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="md:hidden glass-strong border-t border-border/30"
+          className="md:hidden nav-mobile-panel border-border/30 rounded-b-2xl"
         >
           <div className="flex flex-col items-center gap-6 py-8">
             {navLinks.map((link) => (
@@ -206,7 +205,7 @@ const Navbar = () => {
                   e.preventDefault();
                   handleNavClick(link.href);
                 }}
-                className="text-lg font-light text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded px-2 py-1"
+                className="nav-link text-base py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded px-2"
               >
                 {link.label}
               </a>
@@ -217,7 +216,7 @@ const Navbar = () => {
                 e.preventDefault();
                 handleNavClick("#contact");
               }}
-              className="px-6 py-2.5 text-sm font-medium rounded-full border border-primary/40 text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="px-6 py-2.5 text-sm font-medium rounded-full border border-primary/60 text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               Hire Me
             </a>
