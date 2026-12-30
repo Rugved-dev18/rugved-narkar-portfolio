@@ -164,16 +164,14 @@ const OpenSourceSection = () => {
 
   return (
     <section id="opensource" ref={sectionRef} className="relative py-16 md:py-32 px-4 sm:px-6 overflow-hidden">
-      <div className="floating-orb-accent w-56 h-56 top-20 -right-10" />
-      <div className="floating-orb w-40 h-40 bottom-20 -left-10" />
       <div className="section-divider absolute top-0 left-1/4 right-1/4" />
 
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-extralight tracking-wide mb-2 text-center">
-          Open Source <span className="gradient-text font-light">Contributions</span>
+        <p className="editorial-kicker mb-4 justify-center">05 / In the open</p>
+        <h2 className="editorial-heading mb-4 text-center text-5xl sm:text-6xl md:text-7xl">
+          Open source, <span className="gradient-text">shared progress.</span>
         </h2>
-        <div className="w-12 h-[2px] bg-primary/50 mx-auto mb-4" />
-        <p className="text-center text-muted-foreground font-light mb-12">
+        <p className="mx-auto mb-12 max-w-xl text-center text-sm font-light leading-6 text-muted-foreground">
           My contributions to open-source projects and communities.
         </p>
 
@@ -201,8 +199,7 @@ const OpenSourceSection = () => {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="os-card glass rounded-xl p-4 gradient-border text-center hover:scale-[1.03] transition-transform duration-300"
-                  style={{ boxShadow: "0 0 20px hsl(var(--primary) / 0.08)" }}
+                  className="os-card glass rounded-xl p-4 text-center transition-colors duration-300 hover:border-primary/35"
                 >
                   <div className="text-xl mb-1">{stat.icon}</div>
                   <div className="text-2xl font-semibold text-foreground glow-text">{stat.value}</div>
@@ -225,7 +222,7 @@ const OpenSourceSection = () => {
                     return (
                       <div
                         key={repo}
-                        className="os-card glass rounded-2xl p-6 gradient-border hover:scale-[1.01] transition-transform duration-500"
+                        className="os-card glass rounded-xl p-5 transition-colors duration-300 hover:border-primary/35"
                         style={{ boxShadow: "0 0 25px hsl(var(--primary) / 0.1), 0 0 60px hsl(var(--accent) / 0.05)" }}
                       >
                         <a

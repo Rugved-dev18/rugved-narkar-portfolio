@@ -88,22 +88,23 @@ const ProjectsSection = () => {
 
   return (
     <section id="projects" ref={sectionRef} className="relative py-16 md:py-32 px-4 sm:px-6 overflow-hidden">
-      <div className="floating-orb-accent w-64 h-64 top-10 -left-20" />
-      <div className="floating-orb w-48 h-48 bottom-10 right-0" />
       <div className="section-divider absolute top-0 left-1/4 right-1/4" />
       <div className="max-w-7xl mx-auto">
-        <div ref={headerRef} className="mb-12">
-          <h2 className="text-3xl md:text-4xl font-extralight tracking-wide mb-2">
-            My <span className="gradient-text font-light">Projects</span>
+        <div ref={headerRef} className="mb-12 grid gap-5 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+          <p className="editorial-kicker mb-4">02 / Selected work</p>
+          <h2 className="editorial-heading text-5xl sm:text-6xl md:text-7xl">
+            Ideas are a start. <span className="gradient-text">This is the work.</span>
           </h2>
-          <div className="w-12 h-[2px] bg-primary/50" />
+          </div>
+          <p className="max-w-xs text-sm font-light leading-6 text-muted-foreground md:text-right">
+            A few things built to solve real problems and move useful ideas into the world.
+          </p>
         </div>
 
-        {/* Horizontal scroll on desktop, grid on mobile */}
         <div
           ref={scrollContainerRef}
-          className="flex gap-6 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-hide md:grid md:grid-cols-3 md:overflow-visible"
-          style={{ scrollbarWidth: "none" }}
+          className="grid grid-cols-1 gap-5 pb-2 sm:grid-cols-2 xl:grid-cols-3"
         >
           {projects.map((project, i) => {
             const CardWrapper = project.link ? 'a' : 'div';
@@ -112,35 +113,40 @@ const ProjectsSection = () => {
               <CardWrapper
                 key={i}
                 {...wrapperProps}
-                className="project-card flex-shrink-0 w-[300px] md:w-auto snap-start glass rounded-xl overflow-hidden group hover:glow-box hover:border-primary/30 transition-all duration-500 hover:-translate-y-3 cursor-pointer no-underline"
+                className={`project-card group overflow-hidden border-b border-border/80 pb-5 no-underline transition-colors duration-300 hover:border-primary/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${i === 0 ? "sm:col-span-2 xl:col-span-2" : ""}`}
               >
-                <div className="relative overflow-hidden aspect-video">
+                <div className={`relative mb-4 overflow-hidden bg-secondary/60 ${i === 0 ? "aspect-[1.9/1]" : "aspect-[1.55/1]"}`}>
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
                     loading="lazy"
+                    decoding="async"
                   />
-                  
+                  <span className="absolute left-3 top-3 border border-foreground/20 bg-background/85 px-2.5 py-1 text-[9px] uppercase tracking-[0.17em] text-foreground/80">
+                    {String(i + 1).padStart(2, "0")} / Selected work
+                  </span>
                 </div>
-                <div className="p-5">
-                  <h3 className="text-lg font-medium mb-1 text-foreground">
+                <div className="flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <h3 className="font-display text-2xl font-normal leading-tight text-foreground sm:text-3xl">
                     {project.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground font-light mb-3">
+                  <p className="mt-2 max-w-[55ch] text-sm font-light leading-6 text-muted-foreground">
                     {project.description}
                   </p>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] px-2.5 py-1 rounded-full border border-primary/25 text-primary font-light tracking-wider"
-                        style={{ boxShadow: '0 0 8px hsl(var(--primary) / 0.1)' }}
+                        className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
+                </div>
+                <span aria-hidden="true" className="mt-1 shrink-0 text-lg text-primary transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
                 </div>
               </CardWrapper>
             );

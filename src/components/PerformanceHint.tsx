@@ -48,9 +48,9 @@ const PerformanceHint = () => {
       className="fixed top-20 right-3 sm:right-6 z-50 w-64 max-w-[calc(100vw-1.5rem)] rounded-lg border border-border bg-card px-4 py-3 pr-12 text-left"
     >
       <p className="text-xs leading-relaxed text-muted-foreground">
-        For better performance, tap the{" "}
-        <span className="text-primary font-medium">Reduced motion off</span>{" "}
-        button in the top bar to reduce animations.
+        Motion graphics are on. Turn{" "}
+        <span className="text-primary font-medium">Reduced motion on</span>{" "}
+        in the top bar to minimize animation if you prefer.
       </p>
       <Button
         variant="ghost"

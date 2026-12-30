@@ -61,23 +61,21 @@ const ContactSection = () => {
 
   return (
     <section id="contact" ref={sectionRef} className="relative py-16 md:py-32 px-4 sm:px-6 overflow-hidden">
-      <div className="floating-orb w-56 h-56 top-20 right-0" />
-      <div className="floating-orb-accent w-40 h-40 bottom-20 -left-10" />
       <div className="section-divider absolute top-0 left-1/4 right-1/4" />
       <div className="max-w-5xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-extralight tracking-wide mb-2 text-center">
-          Get In <span className="gradient-text font-light">Touch</span>
+        <p className="editorial-kicker mb-4 justify-center">06 / The next chapter</p>
+        <h2 className="editorial-heading mb-4 text-center text-5xl sm:text-6xl md:text-7xl">
+          Something good starts <span className="gradient-text">with hello.</span>
         </h2>
-        <div className="w-12 h-[2px] bg-primary/50 mx-auto mb-4" />
-        <p className="text-center text-muted-foreground font-light mb-12">
-          Have a project in mind? Let's build something incredible together.
+        <p className="mx-auto mb-12 max-w-xl text-center text-sm font-light leading-6 text-muted-foreground">
+          Open to meaningful conversations about backend engineering, AI systems, and building for people.
         </p>
 
         <div className="grid md:grid-cols-2 gap-8">
           {/* Let's Connect */}
-          <div className="glass rounded-2xl p-8 md:p-10 gradient-border flex flex-col justify-between">
+          <div className="glass rounded-xl p-6 sm:p-8 md:p-10 flex flex-col justify-between">
             <div>
-              <h3 className="text-2xl font-light mb-6">
+              <h3 className="font-display text-3xl font-normal mb-6">
                 Let's <span className="gradient-text font-medium">Connect</span>
               </h3>
 
@@ -171,7 +169,7 @@ const ContactSection = () => {
           <form
             ref={formRef}
             onSubmit={handleSubmit}
-            className="glass rounded-2xl p-8 md:p-10 space-y-6 gradient-border"
+            className="glass rounded-xl p-6 sm:p-8 md:p-10 space-y-6"
           >
             <div className="form-field">
               <input

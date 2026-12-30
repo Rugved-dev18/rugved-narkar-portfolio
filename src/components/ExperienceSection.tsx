@@ -97,31 +97,28 @@ const ExperienceSection = () => {
       ref={sectionRef}
       className="relative py-16 md:py-32 px-4 sm:px-6 overflow-hidden"
     >
-      <div className="floating-orb w-56 h-56 top-20 right-[-4rem]" />
-      <div className="floating-orb-accent w-40 h-40 bottom-20 left-[-2rem]" />
       <div className="section-divider absolute top-0 left-1/4 right-1/4" />
 
       <div className="max-w-5xl mx-auto">
         {/* Header */}
-        <div ref={headerRef} className="mb-16 text-center md:text-left">
-          <h2 className="text-3xl md:text-4xl font-extralight tracking-wide mb-2">
-            My{" "}
-            <span className="gradient-text font-light">Experience</span>
+        <div ref={headerRef} className="mb-12">
+          <p className="editorial-kicker mb-4">03 / The journey</p>
+          <h2 className="editorial-heading text-5xl sm:text-6xl md:text-7xl">
+            Work that <span className="gradient-text">moves people.</span>
           </h2>
-          <p className="text-sm md:text-base text-muted-foreground font-light tracking-wide mt-3">
-            My Professional &amp; Open Source Journey
+          <p className="mt-4 max-w-xl text-sm font-light leading-6 text-muted-foreground">
+            The roles, teams, and communities shaping how I build and collaborate.
           </p>
-          <div className="w-12 h-[2px] bg-primary/50 mt-4 mx-auto md:mx-0" />
         </div>
 
         {/* Timeline */}
         <div ref={cardsRef} className="relative">
           {/* Vertical line – visible on md+ */}
           <div
-            className="timeline-line hidden md:block absolute left-[22px] top-0 bottom-0 w-[2px] origin-top"
+            className="timeline-line hidden md:block absolute left-[22px] top-0 bottom-0 w-px origin-top"
             style={{
               background:
-                "linear-gradient(180deg, hsl(var(--primary) / 0.6), hsl(var(--accent) / 0.3), transparent)",
+                "linear-gradient(180deg, hsl(var(--primary) / 0.65), hsl(var(--border)), transparent)",
             }}
           />
 
@@ -135,17 +132,17 @@ const ExperienceSection = () => {
                 <span className="hidden md:block absolute left-[14px] top-6 w-[18px] h-[18px] rounded-full border-2 border-primary/60 bg-background z-10 group-hover:border-primary group-hover:shadow-[0_0_12px_hsl(var(--primary)/0.5)] transition-all duration-500" />
 
                 {/* Card */}
-                <div className="glass rounded-2xl p-6 md:p-7 hover:glow-box hover:border-primary/30 hover:scale-[1.03] transition-all duration-500 cursor-default">
+                <div className="glass rounded-xl p-5 md:p-7 transition-colors duration-300 hover:border-primary/40 cursor-default">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
                     <div>
-                      <h3 className="text-lg font-medium text-foreground">
+                      <h3 className="font-display text-2xl font-normal text-foreground">
                         {exp.role}
                       </h3>
                       <p className="text-sm text-primary/80 font-light">
                         {exp.organization}
                       </p>
                     </div>
-                    <span className="text-xs text-muted-foreground font-light tracking-wider whitespace-nowrap">
+                    <span className="editorial-note whitespace-nowrap">
                       {exp.duration}
                     </span>
                   </div>

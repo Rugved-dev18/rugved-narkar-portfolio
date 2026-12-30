@@ -17,24 +17,24 @@ interface GitHubStats {
 }
 
 const LANG_COLORS: Record<string, string> = {
-  JavaScript: "#f1e05a",
-  TypeScript: "#3178c6",
-  Python: "#3572A5",
-  Java: "#b07219",
-  "C++": "#f34b7d",
-  C: "#555555",
-  HTML: "#e34c26",
-  CSS: "#563d7c",
-  Go: "#00ADD8",
-  Rust: "#dea584",
-  Ruby: "#701516",
-  PHP: "#4F5D95",
-  Swift: "#F05138",
-  Kotlin: "#A97BFF",
-  Dart: "#00B4AB",
-  Shell: "#89e051",
-  Jupyter: "#DA5B0B",
-  "Jupyter Notebook": "#DA5B0B",
+  JavaScript: "hsl(var(--primary))",
+  TypeScript: "hsl(var(--primary) / 0.82)",
+  Python: "hsl(var(--foreground) / 0.82)",
+  Java: "hsl(var(--primary) / 0.68)",
+  "C++": "hsl(var(--foreground) / 0.65)",
+  C: "hsl(var(--foreground) / 0.58)",
+  HTML: "hsl(var(--primary) / 0.76)",
+  CSS: "hsl(var(--foreground) / 0.72)",
+  Go: "hsl(var(--primary) / 0.9)",
+  Rust: "hsl(var(--foreground) / 0.78)",
+  Ruby: "hsl(var(--primary) / 0.62)",
+  PHP: "hsl(var(--foreground) / 0.62)",
+  Swift: "hsl(var(--primary) / 0.72)",
+  Kotlin: "hsl(var(--foreground) / 0.7)",
+  Dart: "hsl(var(--primary) / 0.86)",
+  Shell: "hsl(var(--foreground) / 0.88)",
+  Jupyter: "hsl(var(--primary) / 0.58)",
+  "Jupyter Notebook": "hsl(var(--primary) / 0.58)",
 };
 
 const ContributionGraph = ({ data }: { data: Record<string, number> }) => {
@@ -44,10 +44,10 @@ const ContributionGraph = ({ data }: { data: Record<string, number> }) => {
   const getColor = (count: number) => {
     if (count === 0) return "hsl(var(--secondary))";
     const intensity = Math.min(count / maxCount, 1);
-    if (intensity <= 0.25) return "hsl(192 100% 50% / 0.25)";
-    if (intensity <= 0.5) return "hsl(192 100% 50% / 0.45)";
-    if (intensity <= 0.75) return "hsl(192 100% 50% / 0.7)";
-    return "hsl(192 100% 50% / 1)";
+    if (intensity <= 0.25) return "hsl(var(--primary) / 0.25)";
+    if (intensity <= 0.5) return "hsl(var(--primary) / 0.45)";
+    if (intensity <= 0.75) return "hsl(var(--primary) / 0.7)";
+    return "hsl(var(--primary))";
   };
 
   // Group by weeks (columns of 7 days)
@@ -174,7 +174,7 @@ const GitHubActivitySection = () => {
           .map(([name, count]) => ({
             name,
             count,
-            color: LANG_COLORS[name] || "#8b5cf6",
+            color: LANG_COLORS[name] || "hsl(var(--muted-foreground))",
           }));
 
         const recentRepos = repos
@@ -257,16 +257,14 @@ const GitHubActivitySection = () => {
 
   return (
     <section id="github" ref={sectionRef} className="relative py-16 md:py-32 px-4 sm:px-6 overflow-hidden">
-      <div className="floating-orb w-64 h-64 -top-10 -left-20" />
-      <div className="floating-orb-accent w-48 h-48 bottom-10 right-0" />
       <div className="section-divider absolute top-0 left-1/4 right-1/4" />
 
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-extralight tracking-wide mb-2 text-center">
-          GitHub <span className="gradient-text font-light">Activity</span>
+        <p className="editorial-kicker mb-4 justify-center">04 / A practice in public</p>
+        <h2 className="editorial-heading mb-4 text-center text-5xl sm:text-6xl md:text-7xl">
+          Built in the <span className="gradient-text">open.</span>
         </h2>
-        <div className="w-12 h-[2px] bg-primary/50 mx-auto mb-4" />
-        <p className="text-center text-muted-foreground font-light mb-12">
+        <p className="mx-auto mb-12 max-w-xl text-center text-sm font-light leading-6 text-muted-foreground">
           A glimpse of my coding journey and open-source contributions.
         </p>
 
@@ -283,8 +281,7 @@ const GitHubActivitySection = () => {
           <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Stats Overview Card */}
             <div
-              className="github-card glass rounded-2xl p-6 gradient-border group hover:scale-[1.02] transition-transform duration-500"
-              style={{ boxShadow: "0 0 25px hsl(var(--primary) / 0.12), 0 0 60px hsl(var(--primary) / 0.05)" }}
+              className="github-card glass rounded-xl p-5 transition-colors duration-300 hover:border-primary/35 sm:p-6"
             >
               <h3 className="text-lg font-light mb-6 flex items-center gap-2">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-primary">
@@ -310,8 +307,7 @@ const GitHubActivitySection = () => {
 
             {/* Top Languages Card */}
             <div
-              className="github-card glass rounded-2xl p-6 gradient-border group hover:scale-[1.02] transition-transform duration-500"
-              style={{ boxShadow: "0 0 25px hsl(var(--accent) / 0.12), 0 0 60px hsl(var(--accent) / 0.05)" }}
+              className="github-card glass rounded-xl p-5 transition-colors duration-300 hover:border-primary/35 sm:p-6"
             >
               <h3 className="text-lg font-light mb-6 flex items-center gap-2">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-accent">
@@ -352,8 +348,7 @@ const GitHubActivitySection = () => {
 
             {/* Profile Card */}
             <div
-              className="github-card glass rounded-2xl p-6 gradient-border group hover:scale-[1.02] transition-transform duration-500"
-              style={{ boxShadow: "0 0 25px hsl(var(--glow-warm) / 0.12), 0 0 60px hsl(var(--glow-warm) / 0.05)" }}
+              className="github-card glass rounded-xl p-5 transition-colors duration-300 hover:border-primary/35 sm:p-6"
             >
               <h3 className="text-lg font-light mb-6 flex items-center gap-2">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-primary">
@@ -408,8 +403,7 @@ const GitHubActivitySection = () => {
 
             {/* Contribution Graph — full width */}
             <div
-              className="github-card glass rounded-2xl p-6 gradient-border group md:col-span-2 lg:col-span-3 hover:scale-[1.01] transition-transform duration-500"
-              style={{ boxShadow: "0 0 25px hsl(var(--primary) / 0.1), 0 0 60px hsl(var(--accent) / 0.05)" }}
+              className="github-card glass rounded-xl p-5 md:col-span-2 lg:col-span-3 sm:p-6"
             >
               <h3 className="text-lg font-light mb-6 flex items-center gap-2">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-primary">
@@ -423,8 +417,7 @@ const GitHubActivitySection = () => {
 
             {/* Recent Repositories — full width */}
             <div
-              className="github-card glass rounded-2xl p-6 gradient-border group md:col-span-2 lg:col-span-3 hover:scale-[1.01] transition-transform duration-500"
-              style={{ boxShadow: "0 0 25px hsl(var(--primary) / 0.1), 0 0 60px hsl(var(--accent) / 0.05)" }}
+              className="github-card glass rounded-xl p-5 md:col-span-2 lg:col-span-3 sm:p-6"
             >
               <h3 className="text-lg font-light mb-6 flex items-center gap-2">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-primary">

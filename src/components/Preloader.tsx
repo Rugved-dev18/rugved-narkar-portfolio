@@ -12,6 +12,16 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
   const nameRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
+    const reduced =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.hasAttribute("data-reduced-motion");
+
+    if (reduced) {
+      if (preloaderRef.current) preloaderRef.current.style.display = "none";
+      onComplete();
+      return;
+    }
+
     const tl = gsap.timeline();
 
     // Animate name in
@@ -68,9 +78,9 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
 
       <h1
         ref={nameRef}
-        className="text-5xl md:text-7xl font-extralight tracking-[0.3em] mb-12 glow-text text-foreground opacity-0"
+        className="font-display text-6xl md:text-8xl font-normal tracking-[0.16em] mb-12 text-foreground opacity-0"
       >
-        RUGVED
+        RUGVED<span className="text-primary">.</span>
       </h1>
 
       <div className="w-64 md:w-80 flex flex-col items-center gap-3">
