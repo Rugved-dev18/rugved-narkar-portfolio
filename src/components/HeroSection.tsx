@@ -67,7 +67,6 @@ const HeroSection = () => {
           src={profileImg}
           alt=""
           aria-hidden="true"
-          fetchPriority="high"
           className="hero-portrait h-[42vh] min-h-72 max-h-[34rem] w-auto max-w-[88vw] object-contain sm:h-[58vh] sm:max-w-[68vw]"
         />
       </div>
