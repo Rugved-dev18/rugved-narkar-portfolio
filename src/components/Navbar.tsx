@@ -107,7 +107,10 @@ const Navbar = () => {
   const handleNavClick = (href: string) => {
     setMenuOpen(false);
     const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    const reduceMotion =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.hasAttribute("data-reduced-motion");
+    if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
   };
 
   return (

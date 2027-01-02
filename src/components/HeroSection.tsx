@@ -94,7 +94,7 @@ const HeroSection = () => {
         </a>
       </div>
 
-      <div className="absolute right-5 top-1/2 hidden -translate-y-1/2 text-right md:block lg:right-10">
+      <div className="absolute right-5 top-24 hidden text-right md:block lg:right-10">
         <p className="editorial-note">Based in Pune, India</p>
         <p className="editorial-note mt-2">Building beyond the obvious</p>
       </div>

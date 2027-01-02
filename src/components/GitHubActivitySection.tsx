@@ -443,7 +443,7 @@ const GitHubActivitySection = () => {
                     </p>
                     <div className="flex items-center gap-3 text-xs text-muted-foreground">
                       <span className="flex items-center gap-1">
-                        <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: LANG_COLORS[repo.language] || "#8b5cf6" }} />
+                        <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: LANG_COLORS[repo.language] || "hsl(var(--muted-foreground))" }} />
                         {repo.language}
                       </span>
                       <span className="flex items-center gap-1">⭐ {repo.stars}</span>

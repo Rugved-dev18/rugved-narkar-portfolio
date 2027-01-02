@@ -102,7 +102,7 @@ const ExperienceSection = () => {
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div ref={headerRef} className="mb-12">
-          <p className="editorial-kicker mb-4">03 / The journey</p>
+          <p className="editorial-kicker mb-4">02 / The journey</p>
           <h2 className="editorial-heading text-5xl sm:text-6xl md:text-7xl">
             Work that <span className="gradient-text">moves people.</span>
           </h2>

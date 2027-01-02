@@ -92,7 +92,7 @@ const ProjectsSection = () => {
       <div className="max-w-7xl mx-auto">
         <div ref={headerRef} className="mb-12 grid gap-5 md:grid-cols-[1fr_auto] md:items-end">
           <div>
-          <p className="editorial-kicker mb-4">02 / Selected work</p>
+          <p className="editorial-kicker mb-4">03 / Selected work</p>
           <h2 className="editorial-heading text-5xl sm:text-6xl md:text-7xl">
             Ideas are a start. <span className="gradient-text">This is the work.</span>
           </h2>

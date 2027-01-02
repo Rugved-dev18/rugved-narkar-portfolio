@@ -129,10 +129,9 @@ const ContactSection = () => {
                 href="https://drive.google.com/uc?export=download&id=1javd8u0-1RlqIJnAVXz7BiMDrBAp5DOn"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-sm tracking-wide text-primary-foreground transition-all duration-500"
+                className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-foreground px-6 py-3 text-sm font-medium tracking-wide text-primary-foreground transition-colors duration-300 hover:bg-foreground/90"
                 style={{
-                  background: 'linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)))',
-                  boxShadow: '0 0 25px hsl(var(--primary) / 0.3), 0 0 50px hsl(var(--accent) / 0.15)',
+                  boxShadow: "none",
                 }}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary-foreground">
@@ -201,10 +200,9 @@ const ContactSection = () => {
             <div className="form-field">
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-lg font-medium text-sm tracking-wide text-primary-foreground transition-all duration-500"
+                className="w-full rounded-full border border-foreground/15 bg-foreground py-3.5 text-sm font-medium tracking-wide text-primary-foreground transition-colors duration-300 hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 style={{
-                  background: 'linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)))',
-                  boxShadow: '0 0 25px hsl(var(--primary) / 0.3), 0 0 50px hsl(var(--accent) / 0.15)',
+                  boxShadow: "none",
                 }}
                 disabled={sending}
               >
